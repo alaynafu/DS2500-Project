@@ -13,15 +13,19 @@ import os
 import matplotlib.pyplot as plt
 import pandas as pd
 
-DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw_data_files")
+# The data lives in DS2500/raw_data_files, one level above this project folder
+# (it's 4+ GB, so it stays out of the git repo).
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "raw_data_files")
 
 
-# Every Northeastern University campus starts with this name:
+# Northeastern campuses all share OPEID6 2199 (the federal financial-aid ID):
 #   "Northeastern University"                        (Boston, UNITID 167358)
 #   "Northeastern University Professional Programs"  (Boston, UNITID 482705)
 #   "Northeastern University Oakland"                (UNITID 118888, formerly Mills College)
-# Matching the start of the name avoids "Northeastern Illinois University", etc.
-NEU_PREFIX = "Northeastern University"
+# We match on OPEID6, not the name. Older files show Oakland under its new name, but
+# those rows (OPEID6 1238) are Mills College's own graduates from before the 2022
+# merger, so they are not Northeastern data. Oakland joins OPEID6 2199 from 2023-24 on.
+NEU_OPEID6 = 2199
 
 # The Scorecard uses these strings to mean "no data"
 NA_VALUES = ["NULL", "PrivacySuppressed", "PS", "NA"]
@@ -163,9 +167,11 @@ def load_fos(filename):
     df["MAJOR"] = None
     for major, prefix in MAJORS.items():
         df.loc[df["CIPCODE"].str.startswith(prefix, na=False), "MAJOR"] = major
-    df = df.dropna(subset=["MAJOR", FOS_EARN_COL, FOS_COUNT_COL])
+    return df.dropna(subset=["MAJOR", FOS_EARN_COL, FOS_COUNT_COL])
 
-    # Same issue as MERGED: campuses sharing an OPEID get copies of the same numbers
+
+def dedupe_fos(df):
+    """Same issue as MERGED: campuses sharing an OPEID get copies of the same numbers."""
     return df.drop_duplicates(subset=["OPEID6", "CIPCODE", FOS_EARN_COL, FOS_COUNT_COL])
 
 
@@ -187,12 +193,14 @@ def by_major_summary():
 
         for major in MAJORS:
             m = df[df["MAJOR"] == major]
-            neu = m[m["INSTNM"].str.startswith(NEU_PREFIX, na=False)]
+            m_clean = dedupe_fos(m)
+            # Ranked schools are picked by UNITID *before* deduping, so a ranked
+            # school's row is never dropped in favor of a branch campus's copy
             rows.append({"COHORT": cohort, "MAJOR": major,
-                         "NEU": fos_weighted_avg(neu),
+                         "NEU": fos_weighted_avg(m_clean[m_clean["OPEID6"] == NEU_OPEID6]),
                          "TOP20": fos_weighted_avg(m[m["UNITID"].isin(TOP_20_IDS)]),
                          "TOP50": fos_weighted_avg(m[m["UNITID"].isin(TOP_50_IDS)]),
-                         "ALL": fos_weighted_avg(m)})
+                         "ALL": fos_weighted_avg(m_clean)})
     return pd.DataFrame(rows)
 
 
@@ -230,15 +238,19 @@ def main():
         df = load_earnings(f)
         year = year_from_filename(f)
 
-        neu = df[df["INSTNM"].str.startswith(NEU_PREFIX, na=False)].copy()
+        neu = df[df["OPEID6"] == NEU_OPEID6].copy()
         neu["YEAR"] = year
         neu_frames.append(neu)
 
         neu_clean = dedupe_earnings(neu)
         all_clean = dedupe_earnings(df)
 
-        top20 = all_clean[all_clean["UNITID"].isin(TOP_20_IDS)]
-        top50 = all_clean[all_clean["UNITID"].isin(TOP_50_IDS)]
+        # Pick ranked schools by UNITID *before* deduping. Otherwise dedupe can keep a
+        # branch campus's copy and drop the main campus (this was silently removing
+        # Ohio State and Rutgers from the top 50 every year).
+        has_data = df.dropna(subset=[EARN_COL, COUNT_COL])
+        top20 = has_data[has_data["UNITID"].isin(TOP_20_IDS)]
+        top50 = has_data[has_data["UNITID"].isin(TOP_50_IDS)]
 
         rows.append({"YEAR": year,
                      "NEU_MEAN": weighted_mean(neu_clean),     # all NEU campuses combined
