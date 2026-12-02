@@ -1,0 +1,11 @@
+rank,tied,school,city,state,control,tuition_out_of_state,tuition_in_state,undergrad_enrollment,reputation_score,acceptance_rate_pct,avg_hs_gpa,avg_cost_after_aid,pct_receiving_aid,ipeds_unitid,usnews_id
+1,True,Carnegie Mellon University,Pittsburgh,PA,private,70816,70816,7728,4.9,11,3.9,29393,39,211440,3242
+1,True,Massachusetts Institute of Technology,Cambridge,MA,private,67140,67140,4561,4.9,5,,18490,57,166683,2178
+1,True,Stanford University,Stanford,CA,private,68574,68574,7346,4.9,4,3.9,22513,46,243744,1305
+4,False,"University of California, Berkeley",Berkeley,CA,public,57736,18466,33513,4.8,11,3.9,72267,9,110635,1312
+5,True,Georgia Institute of Technology,Atlanta,GA,public,36120,12134,21028,4.6,13,,26368,21,139755,1569
+5,True,Princeton University,Princeton,NJ,private,68454,68454,5916,4.6,4,3.9,10593,69,186131,2627
+5,True,University of Illinois Urbana-Champaign,Champaign,IL,public,41110,18434,38572,4.6,37,,47387,6,145637,1775
+8,True,California Institute of Technology,Pasadena,CA,private,71229,71229,971,4.5,4,,21813,48,110404,1131
+8,True,Cornell University,Ithaca,NY,private,74970,74970,16138,4.5,8,,32441,45,190415,2711
+8,True,University of Washington,Seattle,WA,public,44640,13406,40996,4.5,42,3.8,53460,11,236948,3798
