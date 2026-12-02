@@ -1,0 +1,11 @@
+rank,tied,school,city,state,control,tuition_out_of_state,tuition_in_state,undergrad_enrollment,reputation_score,acceptance_rate_pct,avg_hs_gpa,avg_cost_after_aid,pct_receiving_aid,ipeds_unitid,usnews_id
+1,False,University of Pennsylvania,Philadelphia,PA,private,73978,73978,9989,4.8,5,3.9,25397,45,215062,3378
+2,False,Massachusetts Institute of Technology,Cambridge,MA,private,67140,67140,4561,4.7,5,,18490,57,166683,2178
+3,False,"University of California, Berkeley",Berkeley,CA,public,57736,18466,33513,4.6,11,3.9,72267,9,110635,1312
+4,True,New York University,New York,NY,private,68576,68576,29471,4.5,9,3.8,40478,28,193900,2785
+4,True,University of Michigan--Ann Arbor,Ann Arbor,MI,public,69447,20082,35358,4.5,16,3.9,48092,36,170976,9092
+6,True,Carnegie Mellon University,Pittsburgh,PA,private,70816,70816,7728,4.3,11,3.9,29393,39,211440,3242
+6,True,Cornell University,Ithaca,NY,private,74970,74970,16138,4.3,8,,32441,45,190415,2711
+6,True,Indiana University--Bloomington,Bloomington,IN,public,42703,12144,38463,4.3,76,3.8,49474,14,151351,1809
+6,True,The University of Texas--Austin,Austin,TX,public,44816,11656,44314,4.3,22,3.9,44997,77,228778,3658
+6,True,University of North Carolina--Chapel Hill,Chapel Hill,NC,public,49601,9359,22007,4.3,17,,23903,21,199120,2974
