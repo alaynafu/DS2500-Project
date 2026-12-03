@@ -1,0 +1,13 @@
+# Raw data too large for GitHub (100 MB file limit) — keep locally
+*.zip
+raw_data_files/
+
+# Saved web pages (source for scrape_usnews_business.py)
+*.html
+*_files/
+
+# Python / editor clutter
+__pycache__/
+.mypy_cache/
+.venv/
+.DS_Store
